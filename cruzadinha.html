@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cruzadinha de Arquitetura V4</title>
+  <link rel="stylesheet" href="cruzadinha.css">
+  <script>
+    const SELETOR_CELULAS = '.celula-letra input:not([readonly])';
+
+    function GaranteUmaLetra(elemento) {
+      elemento.value = elemento.value.toUpperCase().slice(0, 1);
+      VerificaPalavra(elemento);
+      MoveFoco(elemento);
+    }
+
+    function VerificaPalavra(elemento) {
+      const listaClasses = elemento.className.split(' ').filter(c => c.length > 0);
+
+      for (const palavraChave of listaClasses) {
+        if (palavraChave === 'DICA') continue;
+
+        const celulasDaPalavra = document.querySelectorAll(`input.${palavraChave}`);
+        let palavraCompleta = '';
+        let preenchido = true;
+
+        celulasDaPalavra.forEach(celula => {
+          if (celula.value.length === 0) {
+            preenchido = false;
+          }
+          palavraCompleta += celula.value;
+        });
+
+        if (preenchido) {
+          if (palavraCompleta === palavraChave) {
+            celulasDaPalavra.forEach(celula => {
+              celula.readOnly = true;
+              celula.classList.add('correta');
+            });
+          } else {
+            celulasDaPalavra.forEach(celula => {
+              celula.classList.add('errada');
+              setTimeout(() => {
+                celula.value = '';
+                celula.classList.remove('errada');
+                celula.focus();
+              }, 500);
+            });
+          }
+        }
+      }
+    }
+
+    function LidaComFoco(elemento, focado) {
+      const celulaPai = elemento.closest('.celula-letra');
+      if (focado) {
+        celulaPai.classList.add('focada');
+      } else {
+        celulaPai.classList.remove('focada');
+      }
+    }
+
+    function MoveFoco(elementoAtual) {
+      if (elementoAtual.value.length === 1) {
+        const celulasFocaveis = document.querySelectorAll(SELETOR_CELULAS);
+        for (let i = 0; i < celulasFocaveis.length; i++) {
+          if (celulasFocaveis[i] === elementoAtual) {
+            if (i + 1 < celulasFocaveis.length) {
+              celulasFocaveis[i + 1].focus();
+            }
+            break;
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="header">
+    <h1>Arquitetura de Computadores</h1>
+    <h2>Cruzadinha 1-14</h2>
+  </div>
+
+  <div class="cruzadinha-container">
+
+    <div class="instrucoes">
+      <h3>Instruções de Jogo</h3>
+      <p>
+        Digite uma única letra em *CAPS LOCK* por quadrado.<br>
+        A palavra é validada automaticamente após o preenchimento completo.
+      </p>
+    </div>
+
+    <div class="board-area">
+      <table>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM DICA">
+            <span class="dica-numero">4</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra REGISTRADORES DICA">
+            <span class="dica-numero">3</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+          <td class="celula-letra REGISTRADORES">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="REGISTRADORES" value="">
+          </td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="celula-letra ROM DICA">
+            <span class="dica-numero">5</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ROM" value="">
+          </td>
+          <td class="celula-letra RAM ROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM ROM" value="">
+          </td>
+          <td class="celula-letra ROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM DICA">
+            <span class="dica-numero">6</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="celula-letra CPU DICA">
+            <span class="dica-numero">1</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="CPU" value="">
+          </td>
+          <td class="celula-letra RAM EPROM CPU">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM CPU" value="">
+          </td>
+          <td class="celula-letra CPU">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="CPU" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="celula-letra FLASH DICA">
+            <span class="dica-numero">7</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="FLASH" value="">
+          </td>
+          <td class="celula-letra RAM EPROM FLASH">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM FLASH" value="">
+          </td>
+          <td class="celula-letra FLASH">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="FLASH" value="">
+          </td>
+          <td class="celula-letra FLASH">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="FLASH" value="">
+          </td>
+          <td class="celula-letra FLASH">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="FLASH" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="celula-letra ULA DICA">
+            <span class="dica-numero">2</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ULA" value="">
+          </td>
+          <td class="celula-letra RAM EPROM ULA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM ULA" value="">
+          </td>
+          <td class="celula-letra ULA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ULA" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="celula-letra RAM EPROM">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="RAM EPROM" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra DIRECTMEMORYACCESS DICA">
+            <span class="dica-numero">9</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS" value="">
+          </td>
+        </tr>
+        <tr>
+          <td class="celula-letra ADDRESSBUS DICA">
+            <span class="dica-numero">11</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+          <td class="celula-letra DIRECTMEMORYACCESS ADDRESSBUS">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DIRECTMEMORYACCESS ADDRESSBUS" value="">
+          </td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="celula-letra INTEL DICA">
+            <span class="dica-numero">12</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="INTEL" value="">
+          </td>
+          <td class="celula-letra INTEL">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="INTEL" value="">
+          </td>
+          <td class="celula-letra INTEL">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="INTEL" value="">
+          </td>
+          <td class="celula-letra INTEL">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="INTEL" value="">
+          </td>
+          <td class="celula-letra INTEL">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="INTEL" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra DUALCORE DICA">
+            <span class="dica-numero">13</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DUALCORE" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="celula-letra QUADCORE DICA">
+            <span class="dica-numero">14</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="celula-letra DUALCORE QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DUALCORE QUADCORE" value="">
+          </td>
+          <td class="celula-letra QUADCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="QUADCORE" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra DUALCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DUALCORE" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra DUALCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DUALCORE" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="celula-letra CHIPSELECT DICA">
+            <span class="dica-numero">10</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="CHIPSELECT" value="">
+          </td>
+          <td class="celula-letra CHIPSELECT">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="CHIPSELECT" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra MASSADICA">
+            <span class="dica-numero">8</span>
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="MASSA" value="">
+          </td>
+          <td class="celula-letra MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="MASSA" value="">
+          </td>
+          <td class="celula-letra MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="MASSA" value="">
+          </td>
+          <td class="celula-letra MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="MASSA" value="">
+          </td>
+          <td class="celula-letra DUALCORE MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DUALCORE MASSA" value="">
+          </td>
+          <td class="celula-letra MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="MASSA" value="">
+          </td>
+          <td class="celula-letra CHIPSELECT MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="CHIPSELECT MASSA" value="">
+          </td>
+          <td class="celula-letra MASSA">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="MASSA" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+        <tr>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="celula-letra DUALCORE">
+            <input type="text" onkeyup="GaranteUmaLetra(this)" onfocus="LidaComFoco(this, true)" onblur="LidaComFoco(this, false)" class="DUALCORE" value="">
+          </td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+          <td class="vazio"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="dicas-container">
+    <h2>DICAS (1 a 14)</h2>
+    <div class="dicas-list">
+      <ol>
+        <li>O principal componente responsável pela execução de instruções e o controle geral das operações do sistema. (*Horizontal*)</li>
+        <li>A porção da unidade central de processamento dedicada exclusivamente à realização de cálculos matemáticos e comparações lógicas. (*Vertical*)</li>
+        <li>Células de memória minúsculas de altíssima velocidade, usadas para reter temporariamente dados e instruções dentro da CPU. (*Horizontal*)</li>
+        <li>Memória volátil onde o sistema operacional e os programas em uso armazenam seus dados ativamente. (*Vertical*)</li>
+        <li>Tipo de memória não volátil usada para armazenar de forma permanente o software de inicialização do hardware (firmware). (*Horizontal*)</li>
+        <li>Memória programável somente de leitura que pode ser apagada através da exposição à luz ultravioleta para ser regravada. (*Vertical*)</li>
+        <li>Tecnologia de memória não volátil empregada em unidades SSD e pen drives, caracterizada por ser eletricamente apagável. (*Horizontal*)</li>
+        <li>Categoria de armazenamento que engloba dispositivos de alta capacidade destinados à retenção permanente de grandes volumes de dados (Memória de _). (*Horizontal*)</li>
+        <li>Recurso que permite que um dispositivo de hardware acesse diretamente a memória principal sem depender da intervenção constante da CPU. (*Horizontal*)</li>
+        <li>Linha de controle usada para indicar que um chip específico no barramento deve responder a uma operação de leitura ou escrita. (*Horizontal*)</li>
+        <li>Conjunto de vias de comunicação unidirecionais que a CPU usa para especificar o local (endereço) exato na memória ou I/O. (*Vertical*)</li>
+        <li>A marca mais conhecida e dominante no mercado de microprocessadores para as arquiteturas Core i5 e i7. (*Horizontal*)</li>
+        <li>Design de processador que integra duas unidades de processamento independentes no mesmo encapsulamento. (*Vertical*)</li>
+        <li>Nome dado a um processador que contém quatro núcleos de processamento, visando o paralelismo de tarefas. (*Horizontal*)</li>
+      </ol>
+    </div>
+  </div>
+</body>
+
+</html>

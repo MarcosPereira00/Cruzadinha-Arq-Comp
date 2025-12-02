@@ -1,0 +1,169 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f0f3f5; 
+  color: #34495e;
+  margin: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+h1 {
+  color: #007bff;
+  font-size: 3em;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h2 {
+  color: #6c757d;
+  font-size: 1.3em;
+}
+
+.cruzadinha-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 950px;
+  background-color: #ffffff; 
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.instrucoes {
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    border: 1px solid #007bff; 
+    border-radius: 8px;
+    background-color: #e9f5ff;
+    text-align: center;
+}
+
+.instrucoes h3 {
+    color: #007bff;
+    margin-top: 0;
+}
+
+.board-area {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+td {
+  width: 35px;
+  height: 35px;
+  border: none;
+  text-align: center;
+  position: relative;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+td.vazio {
+  background-color: transparent; 
+  border: 1px solid transparent;
+}
+
+.celula-letra {
+  background-color: #ffffff; 
+  border: 1px solid #ced4da;
+  overflow: visible; 
+}
+
+.celula-letra input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #343a40; 
+  background: transparent;
+  outline: none;
+  text-transform: uppercase;
+  caret-color: #007bff; 
+}
+
+.celula-letra .dica-numero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.75em;
+  font-weight: 800;
+  color: #ffffff; 
+  background: #3498db;
+  padding: 2px 5px;
+  border-radius: 3px 0 3px 0;
+  z-index: 10;
+}
+
+.celula-letra.focada {
+  box-shadow: 0 0 0 3px #ffc107;
+  z-index: 5;
+}
+
+.celula-letra input.correta {
+  background-color: #28a745;
+  color: #fff;
+  pointer-events: none;
+}
+
+.celula-letra input.errada {
+  background-color: #dc3545;
+  color: #fff;
+  transition: background-color 0.3s;
+}
+
+hr {
+  width: 100%;
+  max-width: 950px;
+  border: 0;
+  border-top: 1px solid #ced4da;
+  margin: 40px 0;
+}
+
+.dicas-container {
+  width: 100%;
+  max-width: 950px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dicas-container h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
+}
+
+.dicas-list ol {
+  padding-left: 25px;
+  list-style-type: decimal;
+  columns: 2; 
+  column-gap: 40px;
+}
+
+.dicas-list ol li {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  color: #495057;
+}
